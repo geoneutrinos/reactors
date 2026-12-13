@@ -30,7 +30,7 @@ const DetectorCircles = React.memo(function DetectorCircles({
 }) {
   detectors = detectors.filter(detector => REGIONS[celestialBody].has(detector.region))
   const color = "#9d00ff";
-  const radius = zoom > 6? zoom > 8? zoom > 10? zoom > 12? zoom > 14? zoom > 18? 25 : 50 : 500 : 1000 : 2000 : 5000 : 10000
+  const radius = zoom > 6? zoom > 8? zoom > 10? zoom > 12? zoom > 14? zoom > 18? 25 : 50 : 200 : 1000 : 3000 : 7500 : 10000
   return detectors.map((detector) => {
     const DetectorPopup = (
       <Popup>
@@ -81,7 +81,7 @@ function coreCircleColor(type) {
 
 const CoreCircles = React.memo(function CoreCircles({ cores, zoom, shutdownCores }) {
   let coreList = Object.values({...cores,});
-  const radius = zoom > 6? zoom > 8? zoom > 10? zoom > 12? zoom > 14? zoom > 18? 25 : 50 : 500 : 1000 : 2000 : 5000 : 10000
+  const radius = zoom > 6? zoom > 8? zoom > 10? zoom > 12? zoom > 14? zoom > 18? 25 : 50 : 200 : 1000 : 3000 : 7500 : 10000
 
   if (shutdownCores === true){
     coreList = coreList.filter((core) => (core.shutdown < new Date()))
