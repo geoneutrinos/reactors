@@ -24,7 +24,7 @@ export const PhysicsOscillationPane = memo(() => {
     <Card>
       <Card.Header>Neutrino Oscillation Parameters</Card.Header>
       <Card.Body>
-        <p>Values are from NuFit v6.1 IC24 w/ SK atmos, <a href="https://arxiv.org/abs/2410.05380"> arXiv:2410.05380 </a>, NuFIT 6.1 (2025) <a href="http://www.nu-fit.org"> www.nu-fit.org </a> </p>
+        <p>Values are from M. Beccaria et al. (2026), <a href="https://arxiv.org/abs/2612.18488"> arXiv:2612.18488 </a> </p>
         <Table {...tableProps} className="text-right">
           <thead>
             <tr>
@@ -83,7 +83,7 @@ export const AverageSurvivalPane = memo(() => {
     <Card>
       <Card.Header>Average Survival Probability</Card.Header>
       <Card.Body>
-        <p>Derived from mixing angles given by NuFit v6.1 IC24 w/ SK atmos, <a href="https://arxiv.org/abs/2410.05380"> arXiv:2410.05380 </a>, NuFIT 6.1 (2025) <a href="http://www.nu-fit.org"> www.nu-fit.org </a> </p>
+        <p>Derived from mixing angles given by M. Beccaria et al. (2026), <a href="https://arxiv.org/abs/2612.18488"> arXiv:2612.18488 </a> </p>
         <Table {...tableProps} className="text-right">
           <thead>
             <tr>
