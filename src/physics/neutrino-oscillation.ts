@@ -83,7 +83,7 @@ const defaultOscillationParams: VariableOscillationParams = {
   s2t13Normal:  0.02212,
   s2t13Inverted: 0.02231,
   dmsq31Normal: 2.506e-3,
-  dmsq32Inverted: -2.514e-3,
+  dmsq32Inverted: -2.5142e-3,
 }
 
 interface OscillationParamsAction{
