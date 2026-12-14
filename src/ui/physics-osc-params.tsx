@@ -109,18 +109,18 @@ export const AverageSurvivalPane = memo(() => {
             <tr>
               <td>NO</td>
               <td>{averageSurvivalProbabilityNormal.toFixed(4)}</td>
-              <td>0.5537</td>
-              <td>1.002</td>
-              <td>0.5427</td>
-              <td>-0.994</td>
+              <td>0.5575</td>
+              <td>0.8822</td>
+              <td>0.5478</td>
+              <td>-0.8699</td>
             </tr>
             <tr>
               <td>IO</td>
               <td>{averageSurvivalProbabilityInverted.toFixed(4)}</td>
-              <td>0.5535</td>
-              <td>0.996</td>
-              <td>0.5426</td>
-              <td>-0.998</td>
+              <td>0.5573</td>
+              <td>0.8921</td>
+              <td>0.5477</td>
+              <td>-0.8582</td>
             </tr>
           </tbody>
         </Table>
