@@ -9,11 +9,19 @@ export enum MassOrdering {
 
 interface VariableOscillationParams {
   s2t12Normal: number
+  s2t12NormalMin: number
+  s2t12NormalMax: number
   s2t12Inverted: number
+  s2t12InvertedMin: number
+  s2t12InvertedMax: number
   dmsq21Normal: number
   dmsq21Inverted: number
   s2t13Normal: number
+  s2t13NormalMin: number
+  s2t13NormalMax: number
   s2t13Inverted: number
+  s2t13InvertedMin: number
+  s2t13InvertedMax: number
   dmsq31Normal: number
   dmsq32Inverted: number
 }
@@ -25,7 +33,11 @@ interface DerivedOscillationParams {
   s22t13Normal:number
   s22t13Inverted:number
   averageSurvivalProbabilityNormal: number
+  averageSurvivalProbabilityNormalMax: number
+  averageSurvivalProbabilityNormalMin: number
   averageSurvivalProbabilityInverted: number
+  averageSurvivalProbabilityInvertedMax: number
+  averageSurvivalProbabilityInvertedMin: number
   averageSurvivalProbability: number
 }
 interface OscillationFunctions {
@@ -43,11 +55,19 @@ export type Oscillation = OscillationParams & OscillationFunctions & Oscillation
 
 export let oscillation: Oscillation = {
   s2t12Normal: 0,
+  s2t12NormalMin: 0,
+  s2t12NormalMax: 0,
   s2t12Inverted: 0,
+  s2t12InvertedMin: 0,
+  s2t12InvertedMax: 0,
   dmsq21Normal: 0,
   dmsq21Inverted: 0,
   s2t13Normal: 0,
+  s2t13NormalMin: 0,
+  s2t13NormalMax: 0,
   s2t13Inverted: 0,
+  s2t13InvertedMin: 0,
+  s2t13InvertedMax: 0,
   dmsq32Normal: 0,
   dmsq32Inverted: 0,
 
@@ -61,7 +81,11 @@ export let oscillation: Oscillation = {
   s22t13Inverted:0,
 
   averageSurvivalProbabilityNormal: 0,
+  averageSurvivalProbabilityNormalMax: 0,
+  averageSurvivalProbabilityNormalMin: 0,
   averageSurvivalProbabilityInverted: 0,
+  averageSurvivalProbabilityInvertedMax: 0,
+  averageSurvivalProbabilityInvertedMin: 0,
   averageSurvivalProbability: 0,
 
   // empty functions
@@ -77,11 +101,19 @@ export let oscillation: Oscillation = {
 
 const defaultOscillationParams: VariableOscillationParams = {
   s2t12Normal: 0.3033,
+  s2t12NormalMin: 0.2977,
+  s2t12NormalMax: 0.3090,
   s2t12Inverted: 0.3033,
+  s2t12InvertedMin: 0.2977,
+  s2t12InvertedMax: 0.3090,
   dmsq21Normal: 7.42e-5,
   dmsq21Inverted: 7.42e-5,
   s2t13Normal:  0.02212,
+  s2t13NormalMin:  0.02157,
+  s2t13NormalMax:  0.02266,
   s2t13Inverted: 0.02231,
+  s2t13InvertedMin: 0.02171,
+  s2t13InvertedMax: 0.02279,
   dmsq31Normal: 2.506e-3,
   dmsq32Inverted: -2.5142e-3,
 }
@@ -170,15 +202,23 @@ export const oscillationReducer = (state:Oscillation, action:OscillationParamsAc
   let {
     c4t13Normal,
     s2t13Normal,
+    s2t13NormalMin,
+    s2t13NormalMax,
     c4t13Inverted,
     s2t13Inverted,
+    s2t13InvertedMin,
+    s2t13InvertedMax,
     dmsq21Normal,
     dmsq21Inverted,
     dmsq31Normal,
     dmsq32Normal,
     s22t13Normal,
     s2t12Normal,
+    s2t12NormalMin,
+    s2t12NormalMax,
     s2t12Inverted,
+    s2t12InvertedMin,
+    s2t12InvertedMax,
     dmsq31Inverted,
     dmsq32Inverted,
     s22t13Inverted,
@@ -186,8 +226,16 @@ export const oscillationReducer = (state:Oscillation, action:OscillationParamsAc
 
   oscillation.averageSurvivalProbabilityNormal =
     1 - 0.5 * ((1 - s2t13Normal) * (1 - s2t13Normal) * 4 * s2t12Normal * (1 - s2t12Normal) + 4 * s2t13Normal * (1 - s2t13Normal));
+  oscillation.averageSurvivalProbabilityNormalMax =
+    1 - 0.5 * ((1 - s2t13NormalMin) * (1 - s2t13NormalMin) * 4 * s2t12NormalMin * (1 - s2t12NormalMin) + 4 * s2t13NormalMin * (1 - s2t13NormalMin));
+  oscillation.averageSurvivalProbabilityNormalMin =
+    1 - 0.5 * ((1 - s2t13NormalMax) * (1 - s2t13NormalMax) * 4 * s2t12NormalMax * (1 - s2t12NormalMax) + 4 * s2t13NormalMax * (1 - s2t13NormalMax));
   oscillation.averageSurvivalProbabilityInverted =
     1 - 0.5 * ((1 - s2t13Inverted) * (1 - s2t13Inverted) * 4 * s2t12Inverted * (1 - s2t12Inverted) + 4 * s2t13Inverted * (1 - s2t13Inverted));
+  oscillation.averageSurvivalProbabilityInvertedMax =
+    1 - 0.5 * ((1 - s2t13InvertedMin) * (1 - s2t13InvertedMin) * 4 * s2t12InvertedMin * (1 - s2t12InvertedMin) + 4 * s2t13InvertedMin * (1 - s2t13InvertedMin));
+  oscillation.averageSurvivalProbabilityInvertedMin =
+    1 - 0.5 * ((1 - s2t13InvertedMax) * (1 - s2t13InvertedMax) * 4 * s2t12InvertedMax * (1 - s2t12InvertedMax) + 4 * s2t13InvertedMax * (1 - s2t13InvertedMax));
   oscillation.averageSurvivalProbability = 
     oscillation.massOrdering === MassOrdering.Normal
       ? oscillation.averageSurvivalProbabilityNormal
@@ -261,7 +309,11 @@ export const {
   s22t13Normal, 
   s22t13Inverted,
   averageSurvivalProbabilityNormal,
+  averageSurvivalProbabilityNormalMax,
+  averageSurvivalProbabilityNormalMin,
   averageSurvivalProbabilityInverted,
+  averageSurvivalProbabilityInvertedMax,
+  averageSurvivalProbabilityInvertedMin,
   normalNeutrinoOscillationSpectrum,
   invertedNeutrinoOscillationSpectrum
 } = oscillation;
