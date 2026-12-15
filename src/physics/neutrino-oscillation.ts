@@ -227,15 +227,15 @@ export const oscillationReducer = (state:Oscillation, action:OscillationParamsAc
   oscillation.averageSurvivalProbabilityNormal =
     1 - 0.5 * ((1 - s2t13Normal) * (1 - s2t13Normal) * 4 * s2t12Normal * (1 - s2t12Normal) + 4 * s2t13Normal * (1 - s2t13Normal));
   oscillation.averageSurvivalProbabilityNormalMax =
-    1 - 0.5 * ((1 - s2t13NormalMin) * (1 - s2t13NormalMin) * 4 * s2t12NormalMin * (1 - s2t12NormalMin) + 4 * s2t13NormalMin * (1 - s2t13NormalMin));
+    1 - (0.5 * ((1 - s2t13NormalMin) * (1 - s2t13NormalMin) * 4 * s2t12NormalMin * (1 - s2t12NormalMin) + 4 * s2t13NormalMin * (1 - s2t13NormalMin)));
   oscillation.averageSurvivalProbabilityNormalMin =
-    1 - 0.5 * ((1 - s2t13NormalMax) * (1 - s2t13NormalMax) * 4 * s2t12NormalMax * (1 - s2t12NormalMax) + 4 * s2t13NormalMax * (1 - s2t13NormalMax));
+    1 - (0.5 * ((1 - s2t13NormalMax) * (1 - s2t13NormalMax) * 4 * s2t12NormalMax * (1 - s2t12NormalMax) + 4 * s2t13NormalMax * (1 - s2t13NormalMax)));
   oscillation.averageSurvivalProbabilityInverted =
     1 - 0.5 * ((1 - s2t13Inverted) * (1 - s2t13Inverted) * 4 * s2t12Inverted * (1 - s2t12Inverted) + 4 * s2t13Inverted * (1 - s2t13Inverted));
   oscillation.averageSurvivalProbabilityInvertedMax =
-    1 - 0.5 * ((1 - s2t13InvertedMin) * (1 - s2t13InvertedMin) * 4 * s2t12InvertedMin * (1 - s2t12InvertedMin) + 4 * s2t13InvertedMin * (1 - s2t13InvertedMin));
+    1 - (0.5 * ((1 - s2t13InvertedMin) * (1 - s2t13InvertedMin) * 4 * s2t12InvertedMin * (1 - s2t12InvertedMin) + 4 * s2t13InvertedMin * (1 - s2t13InvertedMin)));
   oscillation.averageSurvivalProbabilityInvertedMin =
-    1 - 0.5 * ((1 - s2t13InvertedMax) * (1 - s2t13InvertedMax) * 4 * s2t12InvertedMax * (1 - s2t12InvertedMax) + 4 * s2t13InvertedMax * (1 - s2t13InvertedMax));
+    1 - (0.5 * ((1 - s2t13InvertedMax) * (1 - s2t13InvertedMax) * 4 * s2t12InvertedMax * (1 - s2t12InvertedMax) + 4 * s2t13InvertedMax * (1 - s2t13InvertedMax)));
   oscillation.averageSurvivalProbability = 
     oscillation.massOrdering === MassOrdering.Normal
       ? oscillation.averageSurvivalProbabilityNormal
@@ -295,19 +295,11 @@ for (arg in defaultOscillationParams){
 
 export const {
   s2t12Normal,
-  s2t12NormalMin,
-  s2t12NormalMax,
   s2t12Inverted,
-  s2t12InvertedMin,
-  s2t12InvertedMax,
   dmsq21Normal,
   dmsq21Inverted,
   s2t13Normal,
-  s2t13NormalMin,
-  s2t13NormalMax,
   s2t13Inverted,
-  s2t13InvertedMin,
-  s2t13InvertedMax,
   dmsq32Normal,
   dmsq32Inverted,
   dmsq31Normal,
