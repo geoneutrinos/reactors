@@ -14,7 +14,11 @@ import {
   dmsq32Normal,
   dmsq32Inverted,
   averageSurvivalProbabilityNormal,
+  averageSurvivalProbabilityNormalMax,
+  averageSurvivalProbabilityNormalMin,
   averageSurvivalProbabilityInverted,
+  averageSurvivalProbabilityInvertedMax,
+  averageSurvivalProbabilityInvertedMin,
 } from "../physics/neutrino-oscillation";
 
 export const PhysicsOscillationPane = memo(() => {
@@ -109,17 +113,17 @@ export const AverageSurvivalPane = memo(() => {
             <tr>
               <td>NO</td>
               <td>{averageSurvivalProbabilityNormal.toFixed(4)}</td>
-              <td>0.5575</td>
+              <td>{averageSurvivalProbabilityNormalMax.toFixed(4)}</td>
               <td>0.8822</td>
-              <td>0.5478</td>
+              <td>{averageSurvivalProbabilityNormalMin.toFixed(4)}</td>
               <td>-0.8699</td>
             </tr>
             <tr>
               <td>IO</td>
               <td>{averageSurvivalProbabilityInverted.toFixed(4)}</td>
-              <td>0.5573</td>
+              <td>{averageSurvivalProbabilityInvertedMax.toFixed(4)}</td>
               <td>0.8921</td>
-              <td>0.5477</td>
+              <td>{averageSurvivalProbabilityInvertedMin.toFixed(4)}</td>
               <td>-0.8582</td>
             </tr>
           </tbody>
