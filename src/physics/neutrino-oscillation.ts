@@ -76,14 +76,14 @@ export let oscillation: Oscillation = {
 }
 
 const defaultOscillationParams: VariableOscillationParams = {
-  s2t12Normal: 0.3088,
-  s2t12Inverted: 0.3088,
-  dmsq21Normal: 7.537e-5,
-  dmsq21Inverted: 7.537e-5,
-  s2t13Normal:  0.02248,
-  s2t13Inverted: 0.02262,
-  dmsq31Normal: 2.511e-3,
-  dmsq32Inverted: -2.483e-3,
+  s2t12Normal: 0.3033,
+  s2t12Inverted: 0.3033,
+  dmsq21Normal: 7.42e-5,
+  dmsq21Inverted: 7.42e-5,
+  s2t13Normal:  0.02212,
+  s2t13Inverted: 0.02231,
+  dmsq31Normal: 2.506e-3,
+  dmsq32Inverted: -2.5142e-3,
 }
 
 interface OscillationParamsAction{
