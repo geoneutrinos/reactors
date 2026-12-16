@@ -22,6 +22,10 @@ import {
   averageSurvivalProbabilityNormalMin,
   averageSurvivalProbabilityInvertedMax,
   averageSurvivalProbabilityInvertedMin,
+  percentDifferenceNormalMax,
+  percentDifferenceNormalMin,
+  percentDifferenceInvertedMax,
+  percentDifferenceInvertedMin,
 } from "../physics/average-survival";
 
 export const PhysicsOscillationPane = memo(() => {
@@ -117,17 +121,17 @@ export const AverageSurvivalPane = memo(() => {
               <td>NO</td>
               <td>{averageSurvivalProbabilityNormal.toFixed(4)}</td>
               <td>{averageSurvivalProbabilityNormalMax.toFixed(4)}</td>
-              <td>0.8822</td>
+              <td>{percentDifferenceNormalmax.toFixed(4)}</td>
               <td>{averageSurvivalProbabilityNormalMin.toFixed(4)}</td>
-              <td>-0.8699</td>
+              <td>{percentDifferenceNormalMin.toFixed(4)}</td>
             </tr>
             <tr>
               <td>IO</td>
               <td>{averageSurvivalProbabilityInverted.toFixed(4)}</td>
               <td>{averageSurvivalProbabilityInvertedMax.toFixed(4)}</td>
-              <td>0.8921</td>
+              <td>{percentDifferenceNormalInvertedMax.toFixed(4)}</td>
                <td>{averageSurvivalProbabilityInvertedMin.toFixed(4)}</td>
-              <td>-0.8582</td>
+              <td>{percentDifferenceInvertedMin.toFixed(4)}</td>
             </tr>
           </tbody>
         </Table>
