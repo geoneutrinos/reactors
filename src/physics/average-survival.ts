@@ -1,6 +1,6 @@
 import { memoize } from 'lodash';
 
-/ Fit to global data including JUNO by M. Beccaria et al. 2026 arXiv:2612.18488
+// Fit to global data including JUNO by M. Beccaria et al. 2026 arXiv:2612.18488
 const s2t12NormalMin = 0.3033 - 0.0056;
 const s2t12NormalMax = 0.3033 + 0.0057;
 
