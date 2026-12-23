@@ -1,5 +1,3 @@
-import { memoize } from 'lodash';
-
 import {
     s2t12Normal,
     s2t12Inverted,
